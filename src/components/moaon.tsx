@@ -79,10 +79,10 @@ function ContiOnActions() {
 }
 function ContiOnInstall() {
   return <section id="install" className="section contion-install"><div className="container"><p className="eyebrow muted">PILOT ACCESS</p><h2>지금은 승인된 분만 쓰는 시범 운영 기간입니다</h2><div className="contion-ways">
-    <article><span className="way-no">01</span><h3>이용 신청</h3><p>기관명과 사용 목적을 적어 <Link href="/contact/?service=contion">문의하기</Link>로 신청해 주세요. 검토 후 <b>이용 코드</b>를 보내 드립니다.</p></article>
+    <article><span className="way-no">01</span><h3>이용 신청</h3><p>이름(또는 기관명), 사용 목적, <b>개인 이용인지 기관·회사 업무용인지</b>를 적어 <Link href="/contact/?service=contion">문의하기</Link>로 신청해 주세요. 검토 후 <b>이용 코드</b>를 보내 드립니다.</p></article>
     <article className="way-main"><span className="way-no">02</span><h3>웹에서 시작 · 앱으로 설치</h3><ol><li>Chrome·Edge에서 <b>contion.moaonlabs.com</b>을 열고 받은 <b>이용 코드</b>를 넣습니다(처음 한 번).</li><li>편집기 위쪽 <b>⬇ 내 PC에 설치</b>를 누르면 바탕화면 아이콘이 생깁니다.</li><li>인터넷이 끊겨도 실행되고, 새 버전이 나오면 “지금 적용” 안내가 뜹니다.</li></ol></article>
     <article><span className="way-no">03</span><h3>인터넷 없는 교육장</h3><p>인터넷이 없는 교육장에는 <b>PC 설치판</b>을 승인된 기관에 따로 전달해 드립니다. 신청할 때 함께 알려 주세요.</p></article>
-  </div><div className="contion-notes"><p><b>권장 환경</b> Windows PC · Chrome 또는 Edge 최신 버전 (휴대폰·태블릿은 권장하지 않습니다)</p><p><b>작업 보관</b> 작업은 이 PC의 브라우저에 자동 저장됩니다. 다른 PC로 옮기거나 오래 보관할 작업은 편집기의 <b>백업</b> 버튼으로 파일을 저장하세요.</p><p><b>처음 한 번 내려받는 것</b> 자동 자막(약 135~290MB)·AI 음성(약 380MB)은 처음 쓸 때만 인터넷으로 모델을 받습니다. 사진·영상·원고는 PC 밖으로 보내지 않습니다.</p><p><b>AI 음성</b> Supertone Supertonic 3(OpenRAIL-M)을 씁니다. 실제 사람인 척하거나 남을 사칭하는 용도로는 쓸 수 없고, 영상에는 AI 음성임을 밝혀 주세요.</p></div></div></section>;
+  </div><div className="contion-notes"><p><b>이용 조건</b> 시범 운영 기간에 <b>개인</b>은 무료로 이용하실 수 있습니다. <b>기업·기관·언론사</b>는 <b>2개월 동안 무료</b>로 이용하실 수 있고, 이후에는 <b>월 구독(유료)</b>으로 전환됩니다. 구독료는 정해지는 대로 이 페이지에 안내해 드립니다.</p><p><b>권장 환경</b> Windows PC · Chrome 또는 Edge 최신 버전 (휴대폰·태블릿은 권장하지 않습니다)</p><p><b>작업 보관</b> 작업은 이 PC의 브라우저에 자동 저장됩니다. 다른 PC로 옮기거나 오래 보관할 작업은 편집기의 <b>백업</b> 버튼으로 파일을 저장하세요.</p><p><b>처음 한 번 내려받는 것</b> 자동 자막(약 135~290MB)·AI 음성(약 380MB)은 처음 쓸 때만 인터넷으로 모델을 받습니다. 사진·영상·원고는 PC 밖으로 보내지 않습니다.</p><p><b>AI 음성</b> Supertone Supertonic 3(OpenRAIL-M)을 씁니다. 실제 사람인 척하거나 남을 사칭하는 용도로는 쓸 수 없고, 영상에는 AI 음성임을 밝혀 주세요.</p></div></div></section>;
 }
 
 
