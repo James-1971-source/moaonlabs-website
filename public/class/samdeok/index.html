@@ -412,7 +412,18 @@
         $materialsRetry.hidden = true;
         setNotice($materialsStatus, 'warn', '아래 ‘수강생 코드 확인’에서 코드를 입력하면 자료실이 열려요.');
       }
+      const VIDEO_TITLES = {
+        '챗GPT_1회차': '1회차 수업 영상 · 챗GPT 시작하기: 똑똑하게 질문하기',
+        '챗GPT_2회차': '2회차 수업 영상 · 챗GPT 제대로 활용하기(심화판)',
+        '클로드_3회차': '3회차 수업 영상 · 클로드 시작하기: 글쓰기·요약·문서 만들기',
+        '클로드_4회차': '4회차 수업 영상 · 클로드 제대로 활용하기: 프로젝트·퀴즈 게임·Cowork',
+        '6회차': '6회차 수업 영상 · 제미나이와 구글 AI 도구',
+        '구글Flow_7회차': '7회차 수업 영상 · 구글 Flow로 30초 브랜드 광고 만들기',
+        '구글Vids_8회차': '8회차 수업 영상 · 구글 Vids로 브랜드 영상 완성하기',
+        '8회차_Vids_실습재료': '8회차 실습 재료 · 컷 영상 4개(ZIP)'
+      };
       function videoTitle(name) {
+        for (const [k, v] of Object.entries(VIDEO_TITLES)) if (String(name).includes(k)) return v;
         return String(name).replace(/\.[^.]+$/, '').replace(/_FHD$/i, '').replace(/_/g, ' ').trim();
       }
       function lessonNo(name) { const m = String(name).match(/(\d+)회차/); return m ? Number(m[1]) : 99; }
@@ -443,7 +454,7 @@
           const all = result.files.concat(Array.isArray(result.videos) ? result.videos : []);
           if (all.some((file) => !file || !(nonemptyText(file.id) || Number.isSafeInteger(file.id))
             || !nonemptyText(file.name) || !Number.isSafeInteger(file.size) || file.size < 0)) throw new Error('invalid_response');
-          const big = all.filter((file) => file.size > MAX_BYTES).sort((x, y) => lessonNo(x.name) - lessonNo(y.name) || String(x.name).localeCompare(String(y.name), 'ko'));
+          const big = all.filter((file) => file.size > MAX_BYTES).sort((x, y) => lessonNo(x.name) - lessonNo(y.name) || (/\.zip$/i.test(x.name) - /\.zip$/i.test(y.name)) || String(x.name).localeCompare(String(y.name), 'ko'));
           const docs = all.filter((file) => file.size <= MAX_BYTES).sort((x, y) => lessonNo(x.name) - lessonNo(y.name) || String(x.name).localeCompare(String(y.name), 'ko'));
           const vf = document.createDocumentFragment(); big.forEach((file) => vf.append(makeVideo(file)));
           $lessonVideos.replaceChildren(vf); $lessonVideos.hidden = big.length === 0;
