@@ -1,5 +1,30 @@
 {
   "_안내": "공개 수업 자료실 목록. items에 항목을 추가하면 자료실에 바로 나타납니다. kind: video(영상) | file(문서·실습 파일) | link(웹 링크). audience: staff(복지시설 직원) | student(학생·청소년) | all(누구나). url: Drive 공유 링크(링크가 있는 모든 사용자) 또는 /class/open/files/파일명",
-  "updated": "2026-12-11",
-  "items": []
+  "updated": "2026-12-15",
+  "items": [
+    {
+      "kind": "video",
+      "audience": [
+        "staff"
+      ],
+      "title": "AI 비서 9종 비교와 아동복지시설 활용법",
+      "desc": "메타 뮤즈·닷츠·듀엣·피클 등 AI 비서 9종의 특징, 한국에서 쓸 수 있는 서비스, 아동복지시설에서 활용하는 방법을 정리했어요.",
+      "date": "2026년 12월 기준",
+      "duration": "15분 1초",
+      "size": "FHD",
+      "url": "https://drive.google.com/file/d/1bB1IOz8M4iVS1tvmj1u8GEYkmd-zqGC9/view"
+    },
+    {
+      "kind": "video",
+      "audience": [
+        "staff"
+      ],
+      "title": "클로드 디자인으로 홍보물 만들기 (방과후아카데미 직원용)",
+      "desc": "클로드 디자인으로 리플릿·포스터·슬라이드를 만드는 과정을 처음부터 따라 할 수 있게 보여 줘요.",
+      "date": "2026년 12월 기준",
+      "duration": "15분 22초",
+      "size": "FHD",
+      "url": "https://drive.google.com/file/d/1RZfCFS4pzTls63p-VkRj4_1jmzx4PEY-/view"
+    }
+  ]
 }
