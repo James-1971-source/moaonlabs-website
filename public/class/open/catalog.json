@@ -1,0 +1,5 @@
+{
+  "_안내": "공개 수업 자료실 목록. items에 항목을 추가하면 자료실에 바로 나타납니다. kind: video(영상) | file(문서·실습 파일) | link(웹 링크). audience: staff(복지시설 직원) | student(학생·청소년) | all(누구나). url: Drive 공유 링크(링크가 있는 모든 사용자) 또는 /class/open/files/파일명",
+  "updated": "2026-12-11",
+  "items": []
+}
