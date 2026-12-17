@@ -525,6 +525,8 @@
         const kind = safeTask.kind;
         const research = kind === 'research';
         const site = kind === 'site';
+        const audio = kind === 'audio';
+        const allowedExt = audio ? ['mp3'] : EXTENSIONS;
         const id = safeTask.id;
         const hasId = (typeof id === 'string' && id.trim().length > 0) || (typeof id === 'number' && Number.isFinite(id));
         const card = el('article', 'card task');
@@ -532,12 +534,12 @@
         const top = el('div', 'task-top');
         const stateChip = el('span', 'badge');
         stateChip.hidden = true;
-        top.append(el('span', 'task-number', `과제 ${String(index + 1).padStart(2, '0')}`), el('span', 'badge', research ? '리서치' : site ? '사이트' : '유형 확인 필요'), stateChip);
+        top.append(el('span', 'task-number', `과제 ${String(index + 1).padStart(2, '0')}`), el('span', 'badge', research ? '리서치' : site ? '사이트' : audio ? '노래 파일' : '유형 확인 필요'), stateChip);
         const title = el('h3', '', nonemptyText(safeTask.title, `과제 ${index + 1}`));
         title.id = titleId;
         card.append(top, title);
         if (nonemptyText(safeTask.description)) card.append(el('p', 'task-description', safeTask.description));
-        if ((!research && !site) || !hasId) {
+        if ((!research && !site && !audio) || !hasId) {
           card.append(el('p', 'notice warn', '이 과제는 현재 제출할 수 없어요. 수업 담당자에게 확인해 주세요.'));
           return card;
         }
@@ -551,7 +553,7 @@
         note.rows = 4;
         note.maxLength = MAX_NOTE;
         note.autocomplete = 'off';
-        note.placeholder = research ? '조사한 내용이나 생각을 적어 주세요.' : '사이트 설명이나 전달할 내용을 적어 주세요.';
+        note.placeholder = research ? '조사한 내용이나 생각을 적어 주세요.' : audio ? '노래 제목과 Styles에 쓴 단어를 적어 주세요.' : '사이트 설명이나 전달할 내용을 적어 주세요.';
         let url, file, fileInfo, removeFile;
         if (site) {
           url = el('input', 'control');
@@ -564,11 +566,14 @@
           addField(fields, url, `${key}-url`, '사이트 링크', '필수', 'https://로 시작하는 주소를 입력해 주세요. 링크 공유 권한도 확인해 주세요.', statusId);
         }
         const noteData = addField(fields, note, `${key}-note`, research ? '리서치 메모' : '메모', research ? '' : '선택', research ? '파일만 제출할 때는 메모를 비워도 돼요. (최대 8,000자)' : '필요한 경우에만 적어 주세요. (최대 8,000자)', statusId, true);
-        if (research) {
+        if (research || audio) {
           file = el('input', 'file-trigger');
           file.type = 'file';
-          file.accept = EXTENSIONS.map((ext) => `.${ext}`).join(',');
-          const fileData = addField(fields, file, `${key}-file`, '첨부 파일', '', '파일 1개, 최대 10 MiB. 지원 형식: TXT, PDF, DOCX, HWP, HWPX, PNG, JPG, JPEG, WEBP.', statusId);
+          file.accept = audio ? '.mp3,audio/mpeg' : allowedExt.map((ext) => `.${ext}`).join(',');
+          if (audio) file.required = true;
+          const fileData = audio
+            ? addField(fields, file, `${key}-file`, 'MP3 노래 파일', '필수', 'Suno에서 내려받은 MP3 파일 1개, 최대 10 MiB.', statusId)
+            : addField(fields, file, `${key}-file`, '첨부 파일', '', '파일 1개, 최대 10 MiB. 지원 형식: TXT, PDF, DOCX, HWP, HWPX, PNG, JPG, JPEG, WEBP.', statusId);
           const picker = el('div', 'file-picker');
           file.replaceWith(picker);
           removeFile = button('파일 빼기', 'secondary file-remove');
@@ -691,11 +696,12 @@
           const chosen = file && file.files && file.files[0];
           if (site && !validLink(link)) { fieldError(url, 'https://로 시작하는 올바른 사이트 주소를 입력해 주세요.'); return; }
           if (note.value.length > MAX_NOTE) { fieldError(note, '메모는 8,000자 이내로 입력해 주세요.'); return; }
+          if (audio && !chosen) { fieldError(file, 'Suno에서 내려받은 MP3 파일을 1개 첨부해 주세요.'); return; }
           if (research && !noteText && !chosen) { fieldError(note, '메모를 적거나 파일을 1개 첨부해 주세요.'); return; }
           if (chosen) {
             const dot = chosen.name.lastIndexOf('.');
             const ext = dot > 0 ? chosen.name.slice(dot + 1).toLowerCase() : '';
-            if (!EXTENSIONS.includes(ext)) { fieldError(file, '지원하지 않는 파일 형식이에요. 아래에 안내된 형식 중 하나를 선택해 주세요.'); return; }
+            if (!allowedExt.includes(ext)) { fieldError(file, '지원하지 않는 파일 형식이에요. 아래에 안내된 형식 중 하나를 선택해 주세요.'); return; }
             if (chosen.size > MAX_BYTES) { fieldError(file, '파일이 10 MiB를 넘어요. 더 작은 파일을 선택해 주세요.'); return; }
             if (chosen.size === 0) { fieldError(file, '내용이 비어 있는 파일이에요. 다른 파일을 선택해 주세요.'); return; }
           }
