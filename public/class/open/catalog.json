@@ -1,18 +1,53 @@
 {
   "_안내": "공개 수업 자료실 목록. items에 항목을 추가하면 자료실에 바로 나타납니다. kind: video(영상) | file(문서·실습 파일) | link(웹 링크). audience: staff(복지시설 직원) | student(학생·청소년) | all(누구나). url: Drive 공유 링크(링크가 있는 모든 사용자) 또는 /class/open/files/파일명",
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "items": [
     {
       "kind": "video",
       "audience": [
         "staff"
       ],
-      "title": "AI 비서 9종 비교와 아동복지시설 활용법",
-      "desc": "메타 뮤즈·닷츠·듀엣·피클 등 AI 비서 9종의 특징, 한국에서 쓸 수 있는 서비스, 아동복지시설에서 활용하는 방법을 정리했어요.",
-      "date": "2026년 12월 기준",
-      "duration": "15분 1초",
+      "title": "AI 최전선 2026: 12월 업데이트",
+      "desc": "OpenAI·구글 제미나이·xAI 등 주요 AI의 최신 소식과 5대 AI 비교, 휴머노이드 로봇까지 지금 AI가 어디까지 왔는지 정리했어요.",
+      "date": "2026년 12월 17일 기준",
+      "duration": "22분 2초",
       "size": "FHD",
-      "url": "https://drive.google.com/file/d/1bB1IOz8M4iVS1tvmj1u8GEYkmd-zqGC9/view"
+      "url": "https://drive.google.com/file/d/1bjH11Eou76UAF9QC5Zp0tZ-M_Z26sFAT/view"
+    },
+    {
+      "kind": "video",
+      "audience": [
+        "staff"
+      ],
+      "title": "AI 비서 한국 최신판: 비교와 기관 도입 기준 (사무국장용)",
+      "desc": "뮤즈·닷츠·듀엣·제미나이 에이전트·네이버 버드·모두의 AI 등 한국에서 쓸 수 있는 AI 비서를 비교하고, 사무국 업무 활용법과 도입 체크리스트를 정리했어요.",
+      "date": "2026년 12월 17일 기준",
+      "duration": "17분 26초",
+      "size": "FHD",
+      "url": "https://drive.google.com/file/d/1uWLGtQaXSSSSAkYggzD8sKw6U_4Ek3eZ/view"
+    },
+    {
+      "kind": "video",
+      "audience": [
+        "staff"
+      ],
+      "title": "사례로 보는 AI 실무 활용 (사례 영상)",
+      "desc": "기관·일상·아동복지·노인복지·장애인복지 현장의 AI 사례를 공식 영상과 움직이는 그림으로 보여 주고, 우리 시설 AI 신호등으로 정리했어요.",
+      "date": "2026년 12월 기준",
+      "duration": "10분 16초",
+      "size": "FHD",
+      "url": "https://drive.google.com/file/d/1HbbGlMk1-oznJVTFPrRD-tENWao99hqP/view"
+    },
+    {
+      "kind": "file",
+      "audience": [
+        "staff"
+      ],
+      "title": "AI 실무 활용 사례 2부 강의자료 (PPT)",
+      "desc": "사례로 보는 AI 실무 적용 강의 슬라이드와 발표자 노트, 사례 출처를 담은 파워포인트 파일이에요.",
+      "date": "2026년 12월 기준",
+      "size": "PPTX · 177KB",
+      "url": "https://drive.google.com/file/d/1nwgOwT2jtAiPJVYiOSOqpSTZe3v0qo6k/view"
     },
     {
       "kind": "video",
